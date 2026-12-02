@@ -70,3 +70,17 @@ ax.grid(axis="y", color="#d9d9d9", lw=0.5, zorder=0)
 fig.tight_layout(pad=0.3)
 fig.subplots_adjust(right=0.86)
 fig.savefig(out)
+
+def outline_fonts(path):
+    """AAAI forbids CID/Identity-H fonts, even inside figures: convert text to outlines."""
+    import os, shutil, subprocess
+    if shutil.which("gs") is None:
+        print("warning: Ghostscript not found; fonts in", path, "are not outlined")
+        return
+    tmp = path + ".tmp.pdf"
+    subprocess.run(["gs", "-q", "-dNOPAUSE", "-dBATCH", "-dNoOutputFonts",
+                    "-sDEVICE=pdfwrite", "-o", tmp, path], check=True)
+    os.replace(tmp, path)
+
+
+outline_fonts(out)

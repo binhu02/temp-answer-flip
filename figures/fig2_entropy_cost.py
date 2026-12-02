@@ -82,6 +82,20 @@ ax.set_xlabel("token entropy $H(T)$ (nats)")
 ax.set_ylabel("margin $M(T)$")
 fig.subplots_adjust(left=0.15, right=0.97, top=0.97, bottom=0.215)
 fig.savefig(out)
+
+def outline_fonts(path):
+    """AAAI forbids CID/Identity-H fonts, even inside figures: convert text to outlines."""
+    import os, shutil, subprocess
+    if shutil.which("gs") is None:
+        print("warning: Ghostscript not found; fonts in", path, "are not outlined")
+        return
+    tmp = path + ".tmp.pdf"
+    subprocess.run(["gs", "-q", "-dNOPAUSE", "-dBATCH", "-dNoOutputFonts",
+                    "-sDEVICE=pdfwrite", "-o", tmp, path], check=True)
+    os.replace(tmp, path)
+
+
+outline_fonts(out)
 print("n", n, "margins", np.round(Mc, 3), "H", np.round(Hc, 3), "gains",
       np.round(np.diff(Hc), 3), "kappa", round(kap, 3), "ln2n", round(Hmax, 3),
       "H at T=1e7", round(H[-1], 3))

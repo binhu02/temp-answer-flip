@@ -13,7 +13,7 @@ and eps0 = (1 - lambda) / (1 + lambda).
 import math
 import numpy as np
 
-OMEGA = 1e-3  # upper bound on the relative weight of the padding at the checkpoints
+OMEGA = 1e-5  # upper bound on the relative weight of the padding at the checkpoints
 
 
 def lam0(R, rho):

@@ -15,6 +15,7 @@ plt.rcParams.update({
     "hatch.linewidth": 0.6,
 })
 CA, CB = "#257de0", "#f47230"
+TA, TB = "#1a5fb4", "#b9471a"   # darker text shades: WCAG contrast >= 4.5:1 on white
 GRID = "#d9d9d9"; TXT = "#222222"
 A = [1, 5, 6]; B = [2, 3, 7]
 xs = sorted(A + B)
@@ -54,7 +55,7 @@ for x, tx in pos_T.items():
     inA = x in A
     ty = x ** (1 / tx) / sum(y ** (1 / tx) for y in xs)
     ax.text(tx, ty, f"{x}{'A' if inA else 'B'}", fontsize=7.3, ha="center", va="center",
-            color=CA if inA else CB, fontweight="bold", zorder=6,
+            color=TA if inA else TB, fontweight="bold", zorder=6,
             bbox=dict(boxstyle="round,pad=0.04", fc="white", ec="none", alpha=0.75))
 ax.plot([], [], color=CA, lw=1.3, label="label A")
 ax.plot([], [], color=CB, lw=1.3, ls=LS_B, label="label B")
@@ -100,7 +101,7 @@ for i, x in enumerate(order):
     ax.add_patch(plt.Rectangle((i + 0.06, -1.72), 0.88, 0.40, facecolor=CA if inA else CB,
                                edgecolor="white", lw=0, hatch=None if inA else "////"))
     ax.text(i + 0.5, -1.52, f"{x}{'A' if inA else 'B'}", ha="center", va="center",
-            fontsize=7.5, color="white" if inA else TXT, fontweight="bold",
+            fontsize=7.5, color="#111111", fontweight="bold",
             bbox=None)
 ax.set_xlim(-0.15, len(order) + 0.15)
 ax.set_ylim(-1.76, 1.12)
@@ -115,3 +116,17 @@ ax.set_title("(c)", loc="left")
 fig.tight_layout(pad=0.3, w_pad=1.0)
 fig.subplots_adjust(wspace=0.42)
 fig.savefig(out)
+
+def outline_fonts(path):
+    """AAAI forbids CID/Identity-H fonts, even inside figures: convert text to outlines."""
+    import os, shutil, subprocess
+    if shutil.which("gs") is None:
+        print("warning: Ghostscript not found; fonts in", path, "are not outlined")
+        return
+    tmp = path + ".tmp.pdf"
+    subprocess.run(["gs", "-q", "-dNOPAUSE", "-dBATCH", "-dNoOutputFonts",
+                    "-sDEVICE=pdfwrite", "-o", tmp, path], check=True)
+    os.replace(tmp, path)
+
+
+outline_fonts(out)

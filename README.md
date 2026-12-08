@@ -1,6 +1,8 @@
 # temp-answer-flip
 
-Code for the paper **The Entropy Cost of Answer Flips under Label Merging and Temperature Scaling** (Bin Hu).
+> ⚠️ This repo is for submission to the **AAAI MATH4AI workshop** under single-blind review. If you come to the repo from a paper in the **ACL template** with a slightly different title, the code for that version is not yet available. Thank you.
+
+Code for the paper **The Entropy Cost of Answer Flips under Label Merging and Temperature Scaling** (Bin Hu), AAAI MATH4AI workshop.
 
 A language model's answer to a closed question is often scored by adding the probabilities of several single-token forms of the same label (`Yes`, `yes`, `␣Yes`, ...). Temperature never changes the order of individual tokens, but it can change which merged label wins, several times. The paper shows:
 
